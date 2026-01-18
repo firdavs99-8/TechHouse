@@ -1,0 +1,386 @@
+
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech House — Onlayn Texnik Do‘koni</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-container container">
+    <a href="index.html" class="nav-logo">
+      <img src="{% static 'images/logo.jpg' %}" alt="Logo" style="width: 50px;height: 50px;border-radius: 50%;">
+      <span class="brand-name">Tech House</span>
+    </a>
+<header>
+  <nav class="nav-links">
+    <a href="index.html">Bosh sahifa</a>
+    <a href="dokon.html">Do‘kon</a>
+    <a href="haqida.html">Haqida</a>
+    <a href="aloqa.html">Aloqa</a>
+<div class="nav-actions">
+
+    <input 
+      type="text" 
+      name="q" 
+      placeholder="Qidiruv..." 
+      style="padding:6px 10px; border-radius:6px; border:1px solid #ccc;"
+    >
+    <button 
+      type="submit" 
+      style="padding:6px 12px; background:#ff5e5e; color:#fff; border:none; border-radius:6px;"
+    >
+      Qidirish
+    </button>
+ 
+  
+</div>
+
+<div id="authButtons" style="display:flex; gap:10px;">
+  <a href="login.html" class="nav-btn">Kirish</a>
+  <a href="register.html" class="nav-btn">Ro‘yxatdan o‘tish</a>
+</div>
+
+
+<div id="userHeader" class="user-profile" style="display:none; align-items:center; gap:10px;">
+  <img id="headerAvatar" src="images/default-avatar.png" alt="Foydalanuvchi" class="profile-img" style="width:40px; height:40px; border-radius:50%;">
+  <a href="profile.html" class="nav-btn"><span id="headerName" class="user-name"></span></a>
+  <a href="#" id="logoutBtn" class="nav-btn logout">Chiqish</a>
+</div>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+  const authButtons = document.getElementById('authButtons');
+  const userHeader = document.getElementById('userHeader');
+  const headerName = document.getElementById('headerName');
+  const headerAvatar = document.getElementById('headerAvatar');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  // Current user localStorage'dan
+  const currentUser = JSON.parse(localStorage.getItem('nooree_current') || 'null');
+
+  if(currentUser){
+    // Foydalanuvchi kirgan bo'lsa, auth tugmalarini yashirib, profile ko‘rsatish
+    authButtons.style.display = 'none';
+    userHeader.style.display = 'flex';
+    headerName.textContent = currentUser.nickname || currentUser.name || 'Foydalanuvchi';
+    headerAvatar.src = currentUser.avatar || 'images/default-avatar.png';
+  } else {
+    // Foydalanuvchi tizimga kirmagan bo‘lsa
+    authButtons.style.display = 'flex';
+    userHeader.style.display = 'none';
+  }
+
+  // Logout funksiyasi
+  logoutBtn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    localStorage.removeItem('nooree_current');
+    // sahifani refresh yoki bosh sahifaga yo‘naltirish
+    window.location.href = 'index.html';
+  });
+});
+</script>
+
+  </nav>
+</header>
+
+
+
+
+
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero premium-hero">
+  <div class="hero-bg">
+    <div class="bg-slider">
+      <img src="6006G_2-600x600.webp" alt="">
+      <img src="csd14i34nkdhfdv6cqg0.jpg">
+      <img src="f3ccdd27d2000e3f9255a7e3e2c48800_102223122434.jpeg">
+      <img src="VL-8025SLD-1.png" alt="">
+      <img src="images.jpeg">
+      <img src="Unknown.jpeg">
+    </div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-left">
+      <h1>Tech House — Onlayn texnik do‘koni</h1>
+     <p>Texnologiya, innovatsiya va sifatni bir joyda toping. Eng so‘nggi gadjetlarni biz bilan kashf eting!</p>
+
+      <div class="hero-ctas">
+        <a href="dokon.html" class="btn primary">Xaridni boshlash</a>
+        <a href="haqida.html" class="btn ghost">Batafsil</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products container">
+  <h2 class="section-title">So‘nggi Mahsulotlar</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <a href="dokon.html">
+        <div class="product-image">
+          <img src="6006G_2-600x600.webp" alt="Mahsulot nomi">
+        </div>
+        <div class="product-info">
+          <h4>Kir Mashina</h4>
+          <p class="price">5 200 000 UZS</p>
+          <span class="category-label">Maishiy Texnika</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <a href="dokon.html">
+        <div class="product-image">
+          <img src="csd14i34nkdhfdv6cqg0.jpg" alt="Mahsulot nomi">
+        </div>
+        <div class="product-info">
+          <h4>Kuler</h4>
+          <p class="price">1 200 000 UZS</p>
+          <span class="category-label">Maishiy Texnika</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <a href="dokon.html">
+        <div class="product-image">
+          <img src="f3ccdd27d2000e3f9255a7e3e2c48800_102223122434.jpeg" alt="Mahsulot nomi">
+        </div>
+        <div class="product-info">
+          <h4>Dazmol</h4>
+          <p class="price">1 280 000 UZS</p>
+          <span class="category-label">Maishiy Texnika</span>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<section class="video-section">
+  <div class="video-content container">
+    <div class="text-side">
+      <h2>Texnologiya — bu ilhom manbai
+</h2>
+      <p>
+          TechHouse sizga har bir gadjet va texnologiya mahsulotida eng yaxshi tanlovni qilish imkonini beradi.
+  Har bir qadamda innovatsiya va qulaylikni his eting.
+      </p>
+    </div>
+    <div class="video-side">
+      <iframe 
+        src="https://player.vimeo.com/video/233816903?autoplay=1&loop=1&muted=1&background=1" 
+        frameborder="0" 
+        allow="autoplay; fullscreen; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <span class="divider-icon">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<section class="promo-banner">
+
+<div class="promo-video-bg">
+  <iframe
+    src="https://player.vimeo.com/video/551877245?background=1&autoplay=1&loop=1&muted=1"
+    frameborder="0"
+    allow="autoplay; fullscreen; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+</div>
+
+
+  <div class="promo-overlay"></div>
+
+
+  <div class="promo-content container">
+    <h2 class="promo-title"> Yangi Gadjetlar — Yangi Tajriba!</h2>
+    <p class="promo-text">
+  2026-yil yangi texnologiyalar kolleksiyasi nihoyat onlayn!<br>
+  Eng so‘nggi gadjetlar, qurilmalar va aksessuarlar sizni kutmoqda.<br>
+  <strong>TechHouse</strong> bilan o‘z texnologik uslubingizni yarating va innovatsiyalarni kashf eting.
+</p>
+
+    <a href="dokon.html" class="promo-btn">
+      <span>Kolleksiyani ko‘rish</span>
+      <i class="arrow">→</i>
+    </a>
+  </div>
+</section>
+
+
+
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <span class="divider-icon">✦</span>
+  <div class="divider-line"></div>
+
+<section class="video-section reverse">
+  <div class="video-content container">
+    <div class="video-side">
+      <iframe 
+        src="https://player.vimeo.com/video/326520824?autoplay=1&loop=1&muted=1&background=1" 
+        frameborder="0" 
+        allow="autoplay; fullscreen; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="text-side">
+      <h2>Texnologiya — bu shunchaki qurilma emas, bu hayot tarzi
+</h2>
+      <p>
+        TechHouse sizga har bir gadjet va texnologiya mahsulotida eng yaxshi tanlovni qilish imkonini beradi.
+        Har bir qadamda innovatsiya va qulaylikni his eting.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="products container">
+  <h2>Eng ko‘p ko‘rilganlar</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <a href="dokon.html">
+        <img src="images.jpeg" alt="Mahsulot nomi">
+        <h4>Blender</h4>
+        <p>520 000 UZS</p>
+        <span>Ko‘rilgan: 124</span>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <a href="dokon.html">
+        <img src="Unknown.jpeg" alt="Mahsulot nomi">
+        <h4>Plisos</h4>
+        <p>680 000 UZS</p>
+        <span>Ko‘rilgan: 98</span>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <a href="dokon.html">
+        <img src="VL-8025SLD-1.png" alt="Mahsulot nomi">
+        <h4>Muzlatgich</h4>
+        <p>3 340 000 UZS</p>
+        <span>Ko‘rilgan: 76</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="footer-overlay"></div>
+  <div class="container footer-grid">
+    
+    <div class="footer-brand">
+  <h2>TechHouse</h2>
+  <p>Texnologiya — bu shunchaki qurilma emas, bu hayot tarzi.<br>© 2026. Barcha huquqlar himoyalangan.</p>
+</div>
+
+
+    <div class="footer-links">
+      <h3>Foydali havolalar</h3>
+      <a href="#">Bosh sahifa</a>
+      <a href="#">Kolleksiya</a>
+      <a href="#">Biz haqimizda</a>
+      <a href="#">Aloqa</a>
+    </div>
+
+    <div class="footer-socials">
+      <h3>Biz bilan bog‘laning</h3>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#" aria-label="Telegram">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+
+const CART_KEY = 'nooree_cart';
+
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+  document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+
+document.querySelectorAll('.btn-add-cart').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    const card = e.target.closest('.product-card');
+    const name = card.querySelector('.product-title').textContent;
+    const priceText = card.querySelector('.product-price').textContent.replace(/\s|UZS/g,'');
+    const price = parseInt(priceText);
+    const image = card.querySelector('img').src;
+
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+
+
+    const existing = cart.find(item => item.name === name);
+    if(existing){
+      existing.quantity += 1;
+    } else {
+      cart.push({ name, price, image, quantity: 1 });
+    }
+
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+    alert(`${name} savatga qo'shildi!`);
+  });
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateCartCount();
+});
+</script>
+
+
+
+
+</body>
+</html>

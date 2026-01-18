@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOOREE STYLE — Premium Onlayn Do‘kon</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-container container">
+    <a href="index.html" class="nav-logo">
+      <img src="{% static 'images/logo.jpg' %}" alt="Logo" style="width: 50px;height: 50px;border-radius: 50%;">
+      <span class="brand-name">Tech House</span>
+    </a>
+<header>
+  <nav class="nav-links">
+    <a href="index.html">Bosh sahifa</a>
+    <a href="dokon.html">Do‘kon</a>
+    <a href="haqida.html">Haqida</a>
+    <a href="aloqa.html">Aloqa</a>
+<div class="nav-actions">
+
+    <input 
+      type="text" 
+      name="q" 
+      placeholder="Qidiruv..." 
+      style="padding:6px 10px; border-radius:6px; border:1px solid #ccc;"
+    >
+    <button 
+      type="submit" 
+      style="padding:6px 12px; background:#ff5e5e; color:#fff; border:none; border-radius:6px;"
+    >
+      Qidirish
+    </button>
+ 
+  
+</div>
+
+
+
+    <div id="authButtons" style="display:flex;">
+      <a href="{% url 'login' %}" class="nav-btn">Kirish</a>
+      <a href="{% url 'register' %}" class="nav-btn">Ro‘yxatdan o‘tish</a>
+    </div>
+
+    <div id="userHeader" class="user-profile" style="display:none;">
+      <img id="headerAvatar" src="{% static 'images/default-avatar.png' %}" alt="Foydalanuvchi" class="profile-img">
+      <a href="{% url 'profile' %}" class="nav-btn"><span id="headerName" class="user-name"></span></a>
+      <a href="#" id="logoutBtn" class="nav-btn logout">Chiqish</a>
+    </div>
+  </nav>
+</header>
+
+<a href="card.html" class="cart-icon">
+  🛒<span id="cart-count">0</span>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const currentUser = JSON.parse(localStorage.getItem('nooree_current') || 'null');
+  const authButtons = document.getElementById('authButtons');
+  const userHeader = document.getElementById('userHeader');
+  const headerName = document.getElementById('headerName');
+  const headerAvatar = document.getElementById('headerAvatar');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  if(currentUser){
+
+    authButtons.style.display = 'none';
+    userHeader.style.display = 'flex';
+    headerName.textContent = currentUser.nickname || currentUser.name || 'Foydalanuvchi';
+
+    if(currentUser.avatar){
+      headerAvatar.src = currentUser.avatar;
+    } else {
+      headerAvatar.src = '{% static "images/default-avatar.png" %}';
+    }
+  } else {
+
+    authButtons.style.display = 'flex';
+    userHeader.style.display = 'none';
+  }
+
+
+  logoutBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    localStorage.removeItem('nooree_current');
+    window.location.href = '/';
+  });
+});
+</script>
+
+
+<style>
+.user-profile { display:flex; align-items:center; gap:10px; }
+.profile-img { width:35px; height:35px; border-radius:50%; object-fit:cover; }
+.nav-btn.logout { background:#ff5e5e; color:#fff; padding:5px 10px; border-radius:6px; text-decoration:none; }
+</style>
+
+
+
+  </div>
+</header>
+
+
+<section class="hero">
+  <iframe 
+    src="https://player.vimeo.com/video/1044039920?autoplay=1&loop=1&muted=1&background=1" 
+    frameborder="0" 
+    allow="autoplay; fullscreen; picture-in-picture" 
+    allowfullscreen>
+  </iframe>
+  <div class="hero-content">
+    <h1>Tech House Do‘koni</h1>
+    <p>Eng so‘nggi texnologiya yangiliklari — har bir gadjetda sizning qulayligingiz va uslubingiz</p>
+  </div>
+</section>
+
+
+<div class="filter-bar container">
+  <select id="priceFilter">
+    <option value="all">Barcha Narxlar</option>
+    <option value="low">0 - 500 000 UZS</option>
+    <option value="mid">500 001 - 1 000 000 UZS</option>
+    <option value="high">1 000 001+ UZS</option>
+  </select>
+</div>
+
+<section class="products container">
+  <h2 class="section-title">Mahsulotlar</h2>
+  <div class="product-grid" id="productGrid">
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="6006G_2-600x600.webp" alt="Kir Mashina">
+      </div>
+      <h4 class="product-title">Kir Mashina</h4>
+      <p class="product-price">5 200 000 UZS</p>
+      <span class="category-label">Maishiy texnika</span>
+      <div class="product-actions">
+        <a href="kirmashina.html" class="btn-detail">Batafsil</a>
+        <button class="btn-add-cart">🛒</button>
+      </div>
+    </div>
+
+  
+    <div class="product-card">
+      <div class="product-img">
+        <img src="csd14i34nkdhfdv6cqg0.jpg" alt="Kuler">
+      </div>
+      <h4 class="product-title">Kuler</h4>
+      <p class="product-price">1 200 000 UZS</p>
+      <span class="category-label">Maishiy texnika</span>
+      <div class="product-actions">
+        <a href="kuler.html" class="btn-detail">Batafsil</a>
+        <button class="btn-add-cart">🛒</button>
+      </div>
+    </div>
+
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="f3ccdd27d2000e3f9255a7e3e2c48800_102223122434.jpeg" alt="Dazmol">
+      </div>
+      <h4 class="product-title">Dazmol</h4>
+      <p class="product-price">1 280 000 UZS</p>
+      <span class="category-label">Maishiy texnika</span>
+      <div class="product-actions">
+        <a href="dazmol.html" class="btn-detail">Batafsil</a>
+        <button class="btn-add-cart">🛒</button>
+      </div>
+    </div>
+
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="images.jpeg" alt="Blender">
+      </div>
+      <h4 class="product-title">Blender</h4>
+      <p class="product-price">520 000 UZS</p>
+      <span class="category-label">Maishiy texnika</span>
+      <div class="product-actions">
+        <a href="Blender.html" class="btn-detail">Batafsil</a>
+        <button class="btn-add-cart">🛒</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="Unknown.jpeg" alt="Plisos">
+      </div>
+      <h4 class="product-title">Plisos</h4>
+      <p class="product-price">680 000 UZS</p>
+      <span class="category-label">Maishiy texnika</span>
+      <div class="product-actions">
+        <a href="plisos.html" class="btn-detail">Batafsil</a>
+        <button class="btn-add-cart">🛒</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="VL-8025SLD-1.png" alt="Muzlatgich Samsung">
+      </div>
+      <h4 class="product-title">Muzlatgich Samsung</h4>
+      <p class="product-price">3 340 000 UZS</p>
+      <span class="category-label">Maishiy texnika</span>
+      <div class="product-actions">
+        <a href="muzlatgich.html" class="btn-detail">Batafsil</a>
+        <button class="btn-add-cart">🛒</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<footer>
+  &copy; 2026 NOOREE STYLE. Barcha huquqlar himoyalangan.
+</footer>
+
+<script>
+
+const priceFilter = document.getElementById('priceFilter');
+priceFilter.addEventListener('change', function() {
+  const price = this.value;
+  const products = document.querySelectorAll('.product-card');
+
+  products.forEach(prod => {
+    const prodPrice = parseInt(prod.dataset.price);
+    let show = true;
+
+    if(price === 'low' && prodPrice > 500000) show = false;
+    if(price === 'mid' && (prodPrice < 500001 || prodPrice > 1000000)) show = false;
+    if(price === 'high' && prodPrice < 1000001) show = false;
+
+    prod.style.display = show ? 'block' : 'none';
+  });
+});
+</script>
+<footer class="site-footer">
+  <div class="footer-overlay"></div>
+  <div class="container footer-grid">
+    
+    <div class="footer-brand">
+  <h2>TechHouse</h2>
+  <p>Texnologiya — bu shunchaki qurilma emas, bu hayot tarzi.<br>© 2026. Barcha huquqlar himoyalangan.</p>
+</div>
+
+
+    <div class="footer-links">
+      <h3>Foydali havolalar</h3>
+      <a href="#">Bosh sahifa</a>
+      <a href="#">Kolleksiya</a>
+      <a href="#">Biz haqimizda</a>
+      <a href="#">Aloqa</a>
+    </div>
+
+    <div class="footer-socials">
+      <h3>Biz bilan bog‘laning</h3>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#" aria-label="Telegram">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+<script>
+const CART_KEY = 'nooree_cart';
+
+document.querySelectorAll('.product-card').forEach(card => {
+  const name = card.querySelector('.product-title').textContent.trim();
+  const priceText = card.querySelector('.product-price').textContent.trim().replace(/\s|UZS/g,'');
+  const price = parseInt(priceText);
+  const image = card.querySelector('img').src;
+
+  card.dataset.name = name;
+  card.dataset.price = price;
+  card.dataset.image = image;
+});
+
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+  const countEl = document.getElementById('cart-count');
+  let totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+  countEl.textContent = totalQty;
+}
+
+
+document.querySelectorAll('.btn-add-cart').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.product-card');
+    const name = card.dataset.name;
+    const price = parseInt(card.dataset.price);
+    const image = card.dataset.image;
+
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+
+    const existing = cart.find(item => item.name === name);
+    if(existing){
+      existing.quantity += 1;
+    } else {
+      cart.push({ name, price, image, quantity: 1 });
+    }
+
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+    alert(`${name} savatga qo‘shildi!`);
+  });
+});
+
+document.addEventListener('DOMContentLoaded', updateCartCount);
+</script>
+
+</body>
+</html>

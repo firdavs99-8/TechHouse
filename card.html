@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savat — Tech House</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css">
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background:#f5f5f5; color:#222; }
+.container { max-width:1200px; margin:0 auto; padding:20px; }
+h2.section-title { font-size:32px; font-weight:700; margin-bottom:25px; text-align:center; position:relative; }
+h2.section-title::after { content:''; width:60px; height:4px; background:linear-gradient(90deg, #ff5e5e, #ff9e5e); display:block; margin:10px auto 0; border-radius:2px; }
+.cart-table { width: 100%; border-collapse: collapse; margin-top: 30px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.08); }
+.cart-table th, .cart-table td { padding:15px 10px; text-align:center; font-weight:500; }
+.cart-table th { background:#f8f8f8; font-weight:600; }
+.cart-table img { width:80px; height:80px; object-fit:cover; border-radius:6px; }
+.qty-input { width:60px; padding:6px 8px; text-align:center; border-radius:6px; border:1px solid #ccc; }
+.remove-btn { background:#ff5e5e; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; transition:all 0.3s; }
+.remove-btn:hover { background:#e04d4d; }
+.cart-summary { margin-top:20px; text-align:right; font-size:18px; font-weight:600; }
+.checkout-btn { margin-top:15px; padding:10px 20px; border-radius:8px; border:none; background:linear-gradient(90deg, #ff5e5e, #ff9e5e); color:#fff; font-size:16px; font-weight:600; cursor:pointer; transition: all 0.3s; }
+.checkout-btn:hover { background:linear-gradient(90deg, #e04d4d, #ff7e4d); }
+
+
+.modal-bg { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; justify-content:center; align-items:center; z-index:10000; }
+.modal { background:#fff; padding:25px; border-radius:20px; width:90%; max-width:800px; max-height:90%; overflow-y:auto; position:relative; }
+.modal h2 { margin-bottom:20px; }
+.modal .close-btn { position:absolute; top:15px; right:15px; background:#ff5e5e; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-weight:bold; }
+.step { display:none; } .step.active { display:block; }
+#map { height:350px; border-radius:15px; margin-bottom:15px; }
+.payment-btns { display:flex; gap:20px; } .payment-btns button { flex:1; padding:15px; font-size:1rem; border-radius:12px; border:none; cursor:pointer; font-weight:600; transition:.3s; } .payment-btns button:hover { opacity:.9; }
+#qr-code-cash, #qr-code-card { display:flex; justify-content:center; margin-top:20px; }
+.check-box { border:2px dashed #ff5e5e; padding:20px; border-radius:15px; margin-top:15px; } .check-box h3 { text-align:center; margin-bottom:15px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2 class="section-title">Savat</h2>
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Mahsulot</th>
+        <th>Narx</th>
+        <th>Miqdor</th>
+        <th>Jami</th>
+        <th>O‘chirish</th>
+      </tr>
+    </thead>
+    <tbody id="cartBody"></tbody>
+  </table>
+
+  <div class="cart-summary">
+    Umumiy: <span id="cartTotal">0</span> UZS
+    <br>
+    <button class="checkout-btn" id="buy-now">Sotib olish</button>
+  </div>
+</div>
+
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <button class="close-btn" id="close-modal">&times;</button>
+    <div class="step active" id="step-1">
+      <h2>Manzilni belgilang</h2>
+      <input type="text" id="search-address" placeholder="Manzil qidirish...">
+      <button id="search-btn">Qidirish</button>
+      <ul id="suggestions"></ul>
+      <div id="map"></div>
+      <button id="step-1-next" class="btn-primary">Keyingi</button>
+    </div>
+    <div class="step" id="step-2">
+      <h2>To‘lov turini tanlang</h2>
+      <div class="payment-btns">
+        <button id="btn-cash" style="background:#ff5e5e;color:#fff;">Naqd pul</button>
+        <button id="btn-card" style="background:#3b82f6;color:#fff;">Plastik karta</button>
+      </div>
+    </div>
+    <div class="step" id="step-3-cash">
+      <h2>Naqd to‘lov</h2>
+      <p>Manzilga yetkaziladi: <span id="cash-address"></span></p>
+      <div class="check-box" id="check-cash">
+        <h3>Check</h3>
+        <p><strong>Mahsulotlar:</strong> <span id="check-product-cash"></span></p>
+        <p><strong>Umumiy:</strong> <span id="check-price-cash"></span></p>
+        <p><strong>To‘lov:</strong> Naqd pul</p>
+        <p><strong>Manzil:</strong> <span id="check-address-cash"></span></p>
+      </div>
+      <div id="qr-code-cash"></div>
+    </div>
+    <div class="step" id="step-3-card">
+      <h2>Karta bilan to‘lash</h2>
+      <input type="text" id="card-number" placeholder="Karta raqami">
+      <input type="text" id="card-name" placeholder="Karta egasi ismi">
+      <input type="text" id="card-exp" placeholder="Amal qilish muddati (MM/YY)">
+      <input type="text" id="card-cvc" placeholder="CVC">
+      <button class="btn-primary" id="pay-card">To‘lash</button>
+      <div class="check-box" id="check-card" style="display:none;">
+        <h3>Check</h3>
+        <p><strong>Mahsulotlar:</strong> <span id="check-product-card"></span></p>
+        <p><strong>Umumiy:</strong> <span id="check-price-card"></span></p>
+        <p><strong>To‘lov:</strong> Plastik karta</p>
+        <p><strong>Manzil:</strong> <span id="check-address-card"></span></p>
+        <p><strong>Karta:</strong> <span id="check-card-info"></span></p>
+      </div>
+      <div id="qr-code-card"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+const CART_KEY='nooree_cart';
+const cartBody=document.getElementById('cartBody');
+const cartTotalEl=document.getElementById('cartTotal');
+
+let cart=JSON.parse(localStorage.getItem(CART_KEY)||'[]');
+
+function loadCart(){
+  cartBody.innerHTML='';
+  let total=0;
+  cart.forEach((item,index)=>{
+    const itemTotal=item.price*item.quantity;
+    total+=itemTotal;
+    const row=document.createElement('tr');
+    row.innerHTML=`
+      <td style="display:flex;align-items:center;gap:10px;"><img src="${item.image}" width="80"> ${item.name}</td>
+      <td>${item.price.toLocaleString()} UZS</td>
+      <td><input type="number" class="qty-input" min="1" value="${item.quantity}" data-index="${index}"></td>
+      <td>${itemTotal.toLocaleString()} UZS</td>
+      <td><button class="remove-btn" data-index="${index}">O‘chirish</button></td>
+    `;
+    cartBody.appendChild(row);
+  });
+  cartTotalEl.textContent=total.toLocaleString();
+
+  document.querySelectorAll('.qty-input').forEach(input=>{
+    input.addEventListener('change',e=>{
+      const idx=e.target.dataset.index;
+      let val=parseInt(e.target.value);
+      if(val<1) val=1;
+      cart[idx].quantity=val;
+      localStorage.setItem(CART_KEY,JSON.stringify(cart));
+      loadCart();
+    });
+  });
+  document.querySelectorAll('.remove-btn').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      const idx=e.target.dataset.index;
+      cart.splice(idx,1);
+      localStorage.setItem(CART_KEY,JSON.stringify(cart));
+      loadCart();
+    });
+  });
+}
+loadCart();
+
+const modalBg=document.getElementById('modal-bg');
+const closeModal=document.getElementById('close-modal');
+const buyNowBtn=document.getElementById('buy-now');
+const steps=document.querySelectorAll('.step');
+const step1=document.getElementById('step-1');
+const step2=document.getElementById('step-2');
+const step3Cash=document.getElementById('step-3-cash');
+const step3Card=document.getElementById('step-3-card');
+const step1Next=document.getElementById('step-1-next');
+const btnCash=document.getElementById('btn-cash');
+const btnCard=document.getElementById('btn-card');
+const searchInput=document.getElementById('search-address');
+const searchBtn=document.getElementById('search-btn');
+const suggestions=document.getElementById('suggestions');
+const payCardBtn=document.getElementById('pay-card');
+let selectedAddress="";
+let marker;
+
+
+const map=L.map('map',{zoomControl:false}).setView([41.311081,69.240562],12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+
+function searchAddress(query){
+  if(!query) return;
+  fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&addressdetails=1&limit=5`)
+    .then(res=>res.json())
+    .then(data=>{
+      suggestions.innerHTML='';
+      if(data.length>0){
+        data.forEach(place=>{
+          const li=document.createElement('li');
+          li.textContent=place.display_name;
+          li.addEventListener('click',()=>{
+            selectedAddress=place.display_name;
+            if(marker) map.removeLayer(marker);
+            marker=L.marker([place.lat,place.lon]).addTo(map).bindPopup(selectedAddress).openPopup();
+            map.setView([place.lat,place.lon],15);
+            suggestions.style.display='none';
+            searchInput.value=selectedAddress;
+          });
+          suggestions.appendChild(li);
+        });
+        suggestions.style.display='block';
+      } else { suggestions.style.display='none'; }
+    });
+}
+searchInput.addEventListener('input',()=>{ const q=searchInput.value;if(q.length<2){ suggestions.style.display='none'; return;} searchAddress(q); });
+searchInput.addEventListener('keypress',e=>{ if(e.key==='Enter'){ e.preventDefault(); searchAddress(searchInput.value); } });
+searchBtn.addEventListener('click',()=>{ searchAddress(searchInput.value); });
+document.addEventListener('click',e=>{ if(!suggestions.contains(e.target)&&e.target!==searchInput){ suggestions.style.display='none'; } });
+
+buyNowBtn.addEventListener('click',()=>{ if(cart.length===0){ alert("Savat bo‘sh!"); return;} modalBg.style.display='flex'; step1.classList.add('active'); });
+closeModal.addEventListener('click',()=>{ modalBg.style.display='none'; steps.forEach(s=>s.classList.remove('active')); });
+
+step1Next.addEventListener('click',()=>{ 
+  if(!selectedAddress){ alert("Iltimos manzilni tanlang!"); return; } 
+  step1.classList.remove('active'); step2.classList.add('active'); 
+});
+
+btnCash.addEventListener('click',()=>{
+  step2.classList.remove('active'); step3Cash.classList.add('active');
+  document.getElementById('cash-address').textContent=selectedAddress;
+  document.getElementById('check-address-cash').textContent=selectedAddress;
+  document.getElementById('check-product-cash').textContent=cart.map(i=>i.name).join(', ');
+  document.getElementById('check-price-cash').textContent=cart.reduce((s,i)=>s+i.price*i.quantity,0).toLocaleString()+' UZS';
+  QRCode.toCanvas(document.getElementById('qr-code-cash'),
+    `Mahsulotlar: ${cart.map(i=>i.name).join(', ')}\nUmumiy: ${cart.reduce((s,i)=>s+i.price*i.quantity,0).toLocaleString()} UZS\nTo‘lov: Naqd pul\nManzil: ${selectedAddress}`).catch(err=>console.error(err));
+  localStorage.removeItem(CART_KEY); loadCart();
+});
+
+btnCard.addEventListener('click',()=>{
+  step2.classList.remove('active'); step3Card.classList.add('active');
+  document.getElementById('check-address-card').textContent=selectedAddress;
+  document.getElementById('check-product-card').textContent=cart.map(i=>i.name).join(', ');
+  document.getElementById('check-price-card').textContent=cart.reduce((s,i)=>s+i.price*i.quantity,0).toLocaleString()+' UZS';
+});
+
+payCardBtn.addEventListener('click',()=>{
+  const number=document.getElementById('card-number').value;
+  const name=document.getElementById('card-name').value;
+  const exp=document.getElementById('card-exp').value;
+  const cvc=document.getElementById('card-cvc').value;
+  if(!number||!name||!exp||!cvc){ alert("Iltimos barcha maydonlarni to‘ldiring!"); return; }
+  document.getElementById('check-card-info').textContent=`${number} (${name})`;
+  document.getElementById('check-card').style.display='block';
+  QRCode.toCanvas(document.getElementById('qr-code-card'),
+    `Mahsulotlar: ${cart.map(i=>i.name).join(', ')}\nUmumiy: ${cart.reduce((s,i)=>s+i.price*i.quantity,0).toLocaleString()} UZS\nTo‘lov: Plastik karta\nManzil: ${selectedAddress}\nKarta: ${number} (${name})`).catch(err=>console.error(err));
+  localStorage.removeItem(CART_KEY); loadCart();
+});
+</script>
+
+</body>
+</html>

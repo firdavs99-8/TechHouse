@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahsulot detali — NOOREE STYLE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f8f8f8;
+}
+.product-detail{
+  max-width:900px;
+  margin:50px auto;
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+.product-detail img{
+  width:100%;
+  border-radius:18px;
+  margin-bottom:20px;
+}
+.product-detail h1{margin-bottom:10px;}
+.product-detail p{font-size:1.05rem;}
+.btn-primary{
+  margin-top:15px;
+  padding:12px 25px;
+  border:none;
+  background:#ff5e5e;
+  color:#fff;
+  font-weight:600;
+  border-radius:12px;
+  cursor:pointer;
+}
+.btn-primary:hover{background:#ff3b3b}
+
+/* Modal */
+.modal-bg{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+.modal{
+  background:#fff;
+  width:90%;
+  max-width:800px;
+  max-height:90%;
+  overflow:auto;
+  padding:25px;
+  border-radius:20px;
+  position:relative;
+}
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:15px;
+  width:30px;
+  height:30px;
+  border:none;
+  border-radius:50%;
+  background:#ff5e5e;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+.step{display:none}
+.step.active{display:block}
+
+#map{
+  height:350px;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  margin-bottom:12px;
+}
+
+.payment-btns{
+  display:flex;
+  gap:20px;
+}
+.payment-btns button{
+  flex:1;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.check-box{
+  margin-top:15px;
+  padding:20px;
+  border:2px dashed #ff5e5e;
+  border-radius:15px;
+}
+.check-box h3{text-align:center}
+
+#qr-code-cash,#qr-code-card{
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+
+/* Search */
+.search-wrapper{position:relative}
+#suggestions{
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  background:#fff;
+  border-radius:10px;
+  border:1px solid #ddd;
+  display:none;
+  max-height:200px;
+  overflow:auto;
+  z-index:1000;
+}
+#suggestions li{
+  padding:10px;
+  cursor:pointer;
+}
+#suggestions li:hover{background:#f2f2f2}
+.search-btn{
+  position:absolute;
+  right:5px;
+  top:5px;
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  background:#ff5e5e;
+  color:#fff;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRODUCT -->
+<div class="product-detail">
+  <img src="csd14i34nkdhfdv6cqg0.jpg" alt="Kuler">
+  <h1>Kuler</h1>
+  <p><strong>Narx:</strong> 1 200 000 UZS</p>
+  <p><strong>Sifat:</strong> Yangi</p>
+  <p><strong>Ko‘rilgan:</strong> 103</p>
+  <p>Maishiy texnika</p>
+  <button class="btn-primary" id="buy-now">Sotib olish</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg">
+<div class="modal">
+<button class="close-btn" id="close-modal">&times;</button>
+
+<!-- STEP 1 -->
+<div class="step active" id="step-1">
+<h2>Manzilni belgilang</h2>
+<div class="search-wrapper">
+  <input id="search-address" placeholder="Manzil qidirish...">
+  <button class="search-btn" id="search-btn">Qidirish</button>
+  <ul id="suggestions"></ul>
+</div>
+<div id="map"></div>
+<button class="btn-primary" id="step-1-next">Keyingi</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step-2">
+<h2>To‘lov turini tanlang</h2>
+<div class="payment-btns">
+  <button id="btn-cash" style="background:#ff5e5e;color:#fff">Naqd pul</button>
+  <button id="btn-card" style="background:#3b82f6;color:#fff">Plastik karta</button>
+</div>
+</div>
+
+<!-- CASH -->
+<div class="step" id="step-3-cash">
+<h2>Naqd to‘lov</h2>
+<div class="check-box">
+  <h3>Check</h3>
+  <p><strong>Mahsulot:</strong> Kuler</p>
+  <p><strong>Narx:</strong> 1 200 000 UZS</p>
+  <p><strong>To‘lov:</strong> Naqd</p>
+  <p><strong>Manzil:</strong> <span id="cash-address"></span></p>
+</div>
+<div id="qr-code-cash"></div>
+</div>
+
+<!-- CARD -->
+<div class="step" id="step-3-card">
+<h2>Karta bilan to‘lash</h2>
+<input placeholder="Karta raqami">
+<input placeholder="Karta egasi">
+<input placeholder="MM/YY">
+<input placeholder="CVC">
+<button class="btn-primary" id="pay-card">To‘lash</button>
+<div id="qr-code-card"></div>
+</div>
+
+</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<script>
+const modal=document.getElementById('modal-bg');
+const steps=document.querySelectorAll('.step');
+const show=s=>steps.forEach(x=>x.classList.remove('active'))||s.classList.add('active');
+
+document.getElementById('buy-now').onclick=()=>modal.style.display='flex';
+document.getElementById('close-modal').onclick=()=>modal.style.display='none';
+
+const map=L.map('map').setView([41.3111,69.2406],12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+let address="",marker;
+const search=(q)=>{
+fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${q}`)
+.then(r=>r.json()).then(d=>{
+const s=document.getElementById('suggestions');
+s.innerHTML='';
+d.forEach(p=>{
+const li=document.createElement('li');
+li.textContent=p.display_name;
+li.onclick=()=>{
+address=p.display_name;
+document.getElementById('cash-address').textContent=address;
+marker&&map.removeLayer(marker);
+marker=L.marker([p.lat,p.lon]).addTo(map);
+map.setView([p.lat,p.lon],15);
+s.style.display='none';
+};
+s.appendChild(li);
+});
+s.style.display='block';
+});
+};
+
+document.getElementById('search-btn').onclick=()=>search(searchAddress.value);
+document.getElementById('step-1-next').onclick=()=>address?show(step2):alert("Manzil tanlang");
+btnCash.onclick=()=>{
+show(step3Cash);
+QRCode.toCanvas(qrCodeCash,`Kuler | 1 200 000 | ${address}`);
+};
+btnCard.onclick=()=>show(step3Card);
+</script>
+
+</body>
+</html>

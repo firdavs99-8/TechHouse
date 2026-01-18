@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aloqa — TechHouse</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+}
+
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: rgba(0,0,0,0.7);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.nav-logo img { width:50px; height:50px; border-radius:50%; }
+.nav-logo .brand-name { font-weight: 700; font-size:1.3rem; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover { color: #ff5e5e; }
+
+.nav-actions input {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border:1px solid #ccc;
+}
+
+.nav-actions button {
+  padding: 6px 12px;
+  background:#ff5e5e;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+
+.nav-btn {
+  padding: 6px 14px;
+  border-radius:6px;
+  background:#ff5e5e;
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.nav-btn:hover { background:#ff3b3b; }
+
+
+.contact-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 20px 200px;
+  overflow: hidden;
+}
+
+
+.contact-bg iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 450px;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  filter: brightness(0.35) contrast(1.2);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  transition: transform 1s ease;
+}
+
+.contact-section:hover .contact-bg iframe {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.contact-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+
+.contact-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.contact-info,
+.contact-form { flex: 1 1 450px; }
+
+.contact-info h2 {
+  font-size: 3rem;
+  margin-bottom: 25px;
+  color: #ff5e5e;
+  text-transform: uppercase;
+}
+
+.contact-info h2::after {
+  content:'';
+  display:block;
+  width:80px;
+  height:4px;
+  background:#ff5e5e;
+  margin-top:12px;
+  border-radius:2px;
+}
+
+.contact-info p {
+  font-size:1.2rem;
+  margin:25px 0;
+  line-height:1.7;
+  color:#ddd;
+}
+
+.contact-info ul {
+  list-style:none;
+  padding-left:0;
+}
+
+.contact-info ul li {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:18px;
+  font-size:1.1rem;
+}
+
+.contact-info ul li span {
+  color:#ff5e5e;
+  font-size:1.5rem;
+  min-width:28px;
+  text-align:center;
+}
+
+.contact-home-btn {
+  display:inline-block;
+  padding:14px 32px;
+  margin-top:20px;
+  background:#ff5e5e;
+  color:#fff;
+  border-radius:50px;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.4s;
+}
+
+.contact-home-btn:hover { background:#ff3b3b; transform:scale(1.05); }
+
+
+.contact-form {
+  background: rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  backdrop-filter: blur(15px);
+}
+
+.contact-form h3 {
+  font-size:2.2rem;
+  margin-bottom:30px;
+  color:#ff5e5e;
+  text-align:center;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width:100%;
+  padding:16px 20px;
+  margin-bottom:18px;
+  border-radius:15px;
+  border:none;
+  outline:none;
+  font-size:1rem;
+  background: rgba(255,255,255,0.1);
+  color:#fff;
+  transition:0.3s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color:#ccc; }
+
+.contact-form input:focus,
+.contact-form textarea:focus { background: rgba(255,255,255,0.2); transform:scale(1.02); }
+
+.contact-form button {
+  width:100%;
+  padding:16px 0;
+  background:#ff5e5e;
+  color:#fff;
+  border:none;
+  border-radius:50px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.contact-form button:hover { background:#ff3b3b; transform:scale(1.05); }
+
+.contact-social {
+  position: relative;
+  z-index:2;
+  margin-top:80px;
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.contact-social .social {
+  padding:15px 32px;
+  border-radius:50px;
+  font-weight:600;
+  text-decoration:none;
+  color:#fff;
+  transition:0.4s;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+}
+
+.contact-social .social::before {
+  content:"";
+  position:absolute;
+  top:0; left:-100%;
+  width:100%; height:100%;
+  background: rgba(255,255,255,0.15);
+  transition:0.4s;
+}
+
+.contact-social .social:hover::before { left:0; }
+.contact-social .social:hover { transform:translateY(-6px) scale(1.06); }
+
+.social.tg:hover { background: linear-gradient(135deg, #2AABEE, #229ED9);}
+.social.insta:hover { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);}
+.social.phone:hover { background: linear-gradient(135deg, #00c853, #00e676); }
+
+@media(max-width:992px){
+  .contact-content { flex-direction: column; text-align:center; gap:50px; }
+  .contact-info ul li { justify-content:center; }
+}
+
+@media(max-width:600px){
+  .contact-social { gap:20px; }
+  .contact-social .social { padding:12px 22px; font-size:0.95rem; }
+  .contact-bg iframe { width:100%; height:auto; max-height:300px; border-radius:15px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.jpg" alt="Logo">
+    <span class="brand-name">Tech House</span>
+  </a>
+</header>
+
+<main>
+<section class="contact-section">
+
+  <div class="contact-bg">
+    <iframe src="https://player.vimeo.com/video/752575543?autoplay=1&loop=1&muted=1&background=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    <div class="contact-overlay"></div>
+  </div>
+
+
+  <div class="contact-content">
+    <div class="contact-info">
+      <h2>Aloqa — TechHouse</h2>
+      <p>Agar sizda savollar bo‘lsa yoki qo‘shimcha ma’lumot olishni xohlasangiz, biz bilan bog‘laning. TechHouse jamoasi har doim sizga yordam berishga tayyor.</p>
+      <ul>
+        <li><span>📍</span> Toshkent, O‘zbekiston</li>
+        <li><span>📞</span> +998901234567</li>
+        <li><span>✉️</span> info@techhouse.uz</li>
+        <li><span>🌐</span> www.techhouse.uz</li>
+      </ul>
+      <a href="index.html" class="contact-home-btn">Bosh sahifaga</a>
+    </div>
+
+    <div class="contact-form">
+      <h3>Bizga yozing</h3>
+      <form action="#" method="POST">
+        <input type="text" name="name" placeholder="Ismingiz" required>
+        <input type="email" name="email" placeholder="Emailingiz" required>
+        <input type="text" name="subject" placeholder="Mavzu" required>
+        <textarea name="message" rows="5" placeholder="Xabaringiz" required></textarea>
+        <button type="submit">Yuborish</button>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="contact-social">
+    <a href="https://t.me/USERNAME" target="_blank" class="social tg"><span>Telegram</span></a>
+    <a href="https://instagram.com/USERNAME" target="_blank" class="social insta"><span>Instagram</span></a>
+    <a href="tel:+998901234567" class="social phone"><span>Telefon</span></a>
+  </div>
+</section>
+</main>
+
+</body>
+</html>
